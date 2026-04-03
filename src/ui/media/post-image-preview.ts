@@ -2,6 +2,22 @@ import { Jimp, JimpMime } from "jimp";
 import type { ExpandedPost, XMedia } from "../../types.js";
 import type { ImagePreviewData } from "../components/image-preview.js";
 
+const ALLOWED_IMAGE_HOSTS = new Set([
+  "pbs.twimg.com",
+  "abs.twimg.com",
+  "video.twimg.com",
+  "ton.twimg.com",
+]);
+
+function isAllowedImageUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" && ALLOWED_IMAGE_HOSTS.has(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
 const DEFAULT_MAX_WIDTH = 40;
 const DEFAULT_MAX_HEIGHT = 12;
 const CELL_ASPECT_RATIO = 0.5;
@@ -118,6 +134,9 @@ export async function getImagePreview(
 
   const pending = (async (): Promise<ImagePreviewData | undefined> => {
     try {
+      if (!isAllowedImageUrl(imageUrl)) {
+        return undefined;
+      }
       const image = await Jimp.read(imageUrl);
       const target = fitPreviewSize(image.bitmap.width, image.bitmap.height, normalized.maxWidth, normalized.maxHeight);
 
@@ -150,6 +169,9 @@ export async function getInlineImageData(
 
   const pending = (async (): Promise<InlineImageData | undefined> => {
     try {
+      if (!isAllowedImageUrl(imageUrl)) {
+        return undefined;
+      }
       const image = await Jimp.read(imageUrl);
       const target = fitBoundingSize(
         image.bitmap.width,

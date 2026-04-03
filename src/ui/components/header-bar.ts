@@ -1,4 +1,5 @@
 import { Box, Text } from "@opentui/core";
+import { sanitizeText } from "../../sanitize.js";
 import { theme } from "../theme.js";
 
 export function renderHeaderBar(viewTitle: string) {
@@ -17,6 +18,6 @@ export function renderHeaderBar(viewTitle: string) {
       alignItems: "center",
     },
     Text({ content: "tuitter", fg: theme.accentStrong }),
-    Text({ content: viewTitle, fg: theme.textPrimary }),
+    Text({ content: sanitizeText(viewTitle), fg: theme.textPrimary }),
   );
 }
