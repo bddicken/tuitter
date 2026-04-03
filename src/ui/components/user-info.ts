@@ -1,4 +1,5 @@
 import { Box, Text } from "@opentui/core";
+import { sanitizeText } from "../../sanitize.js";
 import type { XUser } from "../../types.js";
 import { theme } from "../theme.js";
 
@@ -65,12 +66,12 @@ export function renderUserInfo(user: XUser, state: UserInfoState = {}) {
             Text({ content: "[@]", fg: theme.textMuted }),
           ),
       Text({
-        content: `${user.name} (@${user.username})${verified}`,
+        content: `${sanitizeText(user.name)} (@${sanitizeText(user.username)})${verified}`,
         fg: theme.textPrimary,
       }),
     ),
     Text({
-      content: user.description || "No bio available.",
+      content: user.description ? sanitizeText(user.description) : "No bio available.",
       fg: theme.textMuted,
     }),
     Text({

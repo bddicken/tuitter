@@ -1,4 +1,5 @@
 import { Box, Text } from "@opentui/core";
+import { sanitizeText } from "../../sanitize.js";
 import type { ExpandedPost } from "../../types.js";
 import { getPostPrimaryImageUrl } from "../media/post-image-preview.js";
 import { theme } from "../theme.js";
@@ -45,7 +46,9 @@ export function renderPostCard(item: ExpandedPost, state: PostCardState = {}) {
   const liked = state.liked ?? false;
   const bookmarked = state.bookmarked ?? false;
 
-  const header = `${author?.name ?? "Unknown"} (@${author?.username ?? "unknown"})`;
+  const name = author?.name ? sanitizeText(author.name) : "Unknown";
+  const handle = author?.username ? sanitizeText(author.username) : "unknown";
+  const header = `${name} (@${handle})`;
   const stamp = formatTimestamp(post.created_at);
   const avatarUrl = author?.profile_image_url;
   const mediaUrl = getPostPrimaryImageUrl(item);
@@ -103,7 +106,7 @@ export function renderPostCard(item: ExpandedPost, state: PostCardState = {}) {
         stamp ? Text({ content: stamp, fg: theme.textMuted }) : null,
       ),
     ),
-    Text({ content: lineClamp(post.text, 500), fg: theme.textPrimary }),
+    Text({ content: lineClamp(sanitizeText(post.text), 500), fg: theme.textPrimary }),
     mediaSummary ? Text({ content: mediaSummary, fg: theme.textMuted }) : null,
     showInlineOverlay
       ? Box({

@@ -1,4 +1,5 @@
 import { Box, Text } from "@opentui/core";
+import { sanitizeText } from "../../sanitize.js";
 import { theme } from "../theme.js";
 
 export function renderStatusBar(message: string, hints: string) {
@@ -16,7 +17,7 @@ export function renderStatusBar(message: string, hints: string) {
       justifyContent: "space-between",
       alignItems: "center",
     },
-    Text({ content: message || "Ready", fg: theme.textMuted }),
+    Text({ content: sanitizeText(message || "Ready"), fg: theme.textMuted }),
     Text({ content: hints, fg: theme.textPrimary }),
   );
 }
