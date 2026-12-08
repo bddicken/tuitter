@@ -15,6 +15,8 @@ async function main(): Promise<void> {
     exitOnCtrlC: true,
     useMouse: true,
     autoFocus: true,
+    // Kitty graphics requires direct stdout writes.
+    externalOutputMode: "passthrough",
     targetFps: 30,
   });
 

@@ -58,9 +58,6 @@ export class TuitterApp {
         };
     }
     async start() {
-        // Kitty graphics writes use process.stdout directly.
-        // OpenTUI intercepts stdout by default, which can swallow those escapes.
-        this.renderer.disableStdoutInterception();
         this.renderer.on(CliRenderEvents.RESIZE, this.rendererRefreshHandler);
         this.renderer.on(CliRenderEvents.CAPABILITIES, this.rendererRefreshHandler);
         await this.pushView(new TimelineView(this.viewContext));
