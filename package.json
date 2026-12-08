@@ -22,8 +22,9 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@opentui/core": "^0.1.90",
-    "dotenv": "^17.3.1"
+    "@opentui/core": "^0.2.16",
+    "dotenv": "^17.3.1",
+    "jimp": "^1.7.0"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",

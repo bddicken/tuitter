@@ -12,6 +12,8 @@ async function main() {
         exitOnCtrlC: true,
         useMouse: true,
         autoFocus: true,
+        // Kitty graphics requires direct stdout writes.
+        externalOutputMode: "passthrough",
         targetFps: 30,
     });
     const client = new XApiClient(config, () => oauthSession.getAccessToken(), {
